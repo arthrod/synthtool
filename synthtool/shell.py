@@ -15,6 +15,7 @@
 import subprocess
 
 from synthtool.log import logger
+from security import safe_command
 
 
 def run(args, *, cwd=None, check=True, hide_output=True):
@@ -24,8 +25,7 @@ def run(args, *, cwd=None, check=True, hide_output=True):
         stdout = None
 
     try:
-        return subprocess.run(
-            args,
+        return safe_command.run(subprocess.run, args,
             stdout=stdout,
             stderr=subprocess.STDOUT,
             cwd=cwd,

@@ -13,7 +13,6 @@
 # limitations under the License.
 
 import os
-import requests
 import shutil
 import subprocess
 import yaml
@@ -25,6 +24,7 @@ from synthtool import _tracked_paths, metadata, shell
 from synthtool.gcp import artman
 from synthtool.log import logger
 from synthtool.sources import git
+from security import safe_requests
 
 GOOGLEAPIS_URL: str = git.make_repo_clone_url("googleapis/googleapis")
 GOOGLEAPIS_PRIVATE_URL: str = git.make_repo_clone_url("googleapis/googleapis-private")
@@ -316,7 +316,7 @@ class GAPICGenerator:
                 uri = resource.get("uri")
                 if uri.startswith("gs://"):
                     uri = uri.replace("gs://", "https://storage.googleapis.com/")
-                response = requests.get(uri, allow_redirects=True)
+                response = safe_requests.get(uri, allow_redirects=True)
                 download_path = samples_resources_dir / os.path.basename(uri)
                 os.makedirs(samples_resources_dir, exist_ok=True)
                 logger.debug(f"Download {uri} to {download_path}")

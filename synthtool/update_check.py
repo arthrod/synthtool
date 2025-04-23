@@ -17,11 +17,11 @@ import pathlib
 
 import pkg_resources
 import packaging.version
-import requests
+from security import safe_requests
 
 
 def _get_pypi_version(package_name: str) -> str:
-    r = requests.get(f"https://pypi.org/pypi/{package_name}/json")
+    r = safe_requests.get(f"https://pypi.org/pypi/{package_name}/json")
     r.raise_for_status()
 
     return r.json()["info"]["version"]

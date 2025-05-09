@@ -28,8 +28,7 @@ PathOrStr = Union[str, Path]
 def _make_env(location):
     env = jinja2.Environment(
         loader=jinja2.FileSystemLoader(str(location)),
-        autoescape=False,
-        keep_trailing_newline=True,
+        autoescape=True, keep_trailing_newline=True,
     )
     env.filters["release_quality_badge"] = release_quality_badge
     env.filters["language_pretty"] = language_pretty

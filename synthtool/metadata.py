@@ -30,6 +30,7 @@ import watchdog.observers
 
 from synthtool.log import logger
 from synthtool.protos import metadata_pb2
+from security import safe_command
 
 _metadata = metadata_pb2.Metadata()
 
@@ -161,8 +162,7 @@ def git_ignore(file_paths: Iterable[str]):
         git = shutil.which("git")
         if not git:
             raise FileNotFoundError("Could not find git in PATH.")
-        completed_process = subprocess.run(
-            [git, "check-ignore", "--stdin"], stdin=f, stdout=subprocess.PIPE
+        completed_process = safe_command.run(subprocess.run, [git, "check-ignore", "--stdin"], stdin=f, stdout=subprocess.PIPE
         )
     # Digest git output.
     output_text = completed_process.stdout.decode(encoding)

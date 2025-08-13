@@ -252,7 +252,7 @@ def generate_index_ts(
     )
 
     template_loader = FileSystemLoader(searchpath=str(template_path))
-    template_env = Environment(loader=template_loader, keep_trailing_newline=True)
+    template_env = Environment(loader=template_loader, keep_trailing_newline=True, autoescape=True)
     TEMPLATE_FILE = "index.ts.j2"
     index_template = template_env.get_template(TEMPLATE_FILE)
     # render index.ts content

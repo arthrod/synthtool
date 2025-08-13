@@ -323,7 +323,7 @@ class CommonTemplates:
                 template_root / ".kokoro/presubmit/presubmit.cfg",
                 ret / ".kokoro/presubmit/presubmit.cfg",
             )
-            env = jinja2.Environment(loader=jinja2.FileSystemLoader(str(template_root)))
+            env = jinja2.Environment(loader=jinja2.FileSystemLoader(str(template_root)), autoescape=True)
             tmpl = env.get_template(".kokoro/presubmit/system.cfg")
             for v in kwargs["system_test_python_versions"]:
                 nox_session = f"system-{v}"

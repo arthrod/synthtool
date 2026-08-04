@@ -1,14 +1,14 @@
-setuptools==70.0.0
+setuptools==83.0.0
 
 nox
-requests>=2.31.0
+requests>=2.33.0
 pyyaml
 jinja2
 deprecation
-protobuf==3.20.2
+protobuf==5.29.6
 watchdog
-# `virtualenv==20.26.6` is added for Python 3.7 compatibility
-virtualenv==20.26.6
+# `virtualenv==20.36.1` is added for Python 3.7 compatibility
+virtualenv==20.36.1
 
 # some java processing requires xml handling
 lxml
